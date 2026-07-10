@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>D.C System</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body{
+
+    font-family:Arial, sans-serif;
+
+    background:#f4f7fa;
+
+    direction:rtl;
+
+}
+
+
+
+/* Login */
+
+.login-container{
+
+    background:white;
+
+    width:360px;
+
+    margin:60px auto;
+
+    padding:40px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+
+}
+
+
+
+.login-container h1{
+
+    color:#222;
+
+    margin-bottom:10px;
+
+}
+
+
+
+.login-container h2{
+
+    color:#777;
+
+    font-size:18px;
+
+    margin-bottom:25px;
+
+}
+
+
+
+
+/* Inputs */
+
+
+input,
+select,
+textarea{
+
+
+    width:100%;
+
+    padding:12px;
+
+    margin:10px 0;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    font-size:15px;
+
+}
+
+
+
+textarea{
+
+    height:120px;
+
+    resize:none;
+
+}
+
+
+
+/* Buttons */
+
+
+button{
+
+    width:100%;
+
+    padding:12px;
+
+    background:#007bff;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    margin-top:10px;
+
+}
+
+
+
+button:hover{
+
+    background:#0056b3;
+
+}
+
+
+
+/* Dashboard */
+
+
+.dashboard{
+
+    width:90%;
+
+    margin:40px auto;
+
+}
+
+
+
+.dashboard h1{
+
+    text-align:center;
+
+    margin:30px;
+
+    color:#222;
+
+}
+
+
+
+/* Cards */
+
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+
+}
+
+
+
+.card{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+
+}
+
+
+
+.card h2{
+
+    color:#555;
+
+    font-size:18px;
+
+}
+
+
+
+.card p{
+
+    color:#007bff;
+
+    font-size:35px;
+
+    font-weight:bold;
+
+    margin-top:15px;
+
+}
+
+
+
+/* Forms */
+
+
+.task-form{
+
+    background:white;
+
+    width:500px;
+
+    margin:40px auto;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+
+}
+
+
+
+.task-form h1{
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+}
+
+
+
+/* Table */
+
+
+table{
+
+    width:90%;
+
+    margin:30px auto;
+
+    background:white;
+
+    border-collapse:collapse;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+
+}
+
+
+
+th{
+
+    background:#007bff;
+
+    color:white;
+
+    padding:12px;
+
+}
+
+
+
+td{
+
+    padding:12px;
+
+    text-align:center;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+
+
+tr:hover{
+
+    background:#f2f2f2;
+
+}
+
+
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.cards{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+
+.task-form{
+
+    width:90%;
+
+}
+
+}
+
+
+@media(max-width:500px){
+
+.cards{
+
+    grid-template-columns:1fr;
+
+}
+
+
+.login-container{
+
+    width:90%;
+
+}
+
+}
+</style>
+</head>
+
+
+<body>
+
+
+<!-- Login -->
+
+<div class="login-container" id="login">
+
+<h1>D.C System</h1>
+
+<h2>Maintenance Management</h2>
+
+
+<form action="/login" method="POST">
+
+
+<input type="text"
+name="username"
+placeholder="اسم المستخدم"
+required>
+
+
+<input type="password"
+name="password"
+placeholder="كلمة المرور"
+required>
+
+
+
+<select name="role">
+
+<option>اختر نوع المستخدم</option>
+
+<option>Admin</option>
+
+<option>Coordinator</option>
+
+<option>Supervisor</option>
+
+<option>Technician</option>
+
+</select>
+
+
+<button type="submit">
+تسجيل الدخول
+</button>
+
+
+</form>
+
+
+</div>
+
+
+
+
+<!-- Dashboard -->
+
+
+<div class="dashboard">
+
+
+<h1>D.C Dashboard</h1>
+
+
+<div class="cards">
+
+
+<div class="card">
+
+<h2>Open Tasks</h2>
+
+<p>{{ open_tasks }}</p>
+
+</div>
+
+
+<div class="card">
+
+<h2>High Priority</h2>
+
+<p>{{ high_priority }}</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>DLP Cases</h2>
+
+<p>{{ dlp_cases }}</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Completed</h2>
+
+<p>{{ completed }}</p>
+
+</div>
+
+
+</div>
+
+
+
+
+<!-- Tasks -->
+
+
+<div class="task-form">
+
+
+<h1>إضافة بلاغ</h1>
+
+
+<form action="/add_task" method="POST">
+
+
+<input type="text"
+name="task_id"
+placeholder="رقم البلاغ">
+
+
+<input type="text"
+name="unit"
+placeholder="رقم الوحدة">
+
+
+
+<select name="department">
+
+<option>القسم</option>
+
+<option>كهرباء</option>
+
+<option>تكييف</option>
+
+<option>سباكة</option>
+
+<option>مدني</option>
+
+</select>
+
+
+
+<input type="text"
+name="issue"
+placeholder="وصف المشكلة">
+
+
+
+<select name="status">
+
+<option>الحالة</option>
+
+<option>مفتوح</option>
+
+<option>جاري العمل</option>
+
+<option>مكتمل</option>
+
+</select>
+
+
+
+<button>
+حفظ البلاغ
+</button>
+
+
+</form>
+
+
+</div>
+
+
+
+
+<!-- Inspection -->
+
+
+<div class="task-form">
+
+
+<h1>Inspection</h1>
+
+
+<form action="/save_inspection" method="POST">
+
+
+<input type="text"
+name="task_id"
+placeholder="رقم البلاغ">
+
+
+<input type="text"
+name="technician"
+placeholder="اسم الفني">
+
+
+
+<textarea name="issue"
+placeholder="وصف الحالة"></textarea>
+
+
+
+<textarea name="diagnosis"
+placeholder="التشخيص الفني"></textarea>
+
+
+
+<textarea name="materials"
+placeholder="الخامات المطلوبة"></textarea>
+
+
+
+<button>
+حفظ المعاينة
+</button>
+
+
+
+</form>
+
+
+</div>
+
+
+
+</div>
+
+
+</body>
+
+</html>
